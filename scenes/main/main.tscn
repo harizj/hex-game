@@ -1,0 +1,45 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/hex_grid/hex_grid.tscn" id="1_grid"]
+[ext_resource type="Script" path="res://scenes/main/hex_map_editor.gd" id="2_editor"]
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 1
+background_color = Color(0.3, 0.3, 0.35, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.4
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.642788, 0.766044, 0, -0.766044, 0.642788, 0, 50, 0)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 47.6, 100, -37.5)
+
+[node name="HexGrid" parent="." instance=ExtResource("1_grid")]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="HexMapEditor" type="Control" parent="UI" node_paths=PackedStringArray("hex_grid")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_editor")
+hex_grid = NodePath("../../HexGrid")
+
+[node name="Panel" type="PanelContainer" parent="UI/HexMapEditor"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+
+[node name="Colors" type="VBoxContainer" parent="UI/HexMapEditor/Panel"]
+layout_mode = 2
