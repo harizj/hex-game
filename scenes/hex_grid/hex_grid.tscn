@@ -10,3 +10,4 @@ script = ExtResource("1_grid")
 script = ExtResource("2_mesh")
 
 [node name="Labels" type="Node3D" parent="."]
+visible = false

@@ -25,7 +25,7 @@ func _ready() -> void:
 	for row in height:
 		for col in width:
 			_create_cell(col, row)
-	hex_mesh.triangulate(cells)
+	hex_mesh.triangulate(self)
 
 # Rows are offset half a hex from each other, odd rows to the right, so the
 # grid stays a rectangle. North is -Z (HexMetrics).
@@ -50,17 +50,25 @@ func _create_cell(col: int, row: int) -> void:
 	label.modulate = LABEL_COLOR
 	labels.add_child(label)
 
-# The cell under a point in world space, or null off the grid
-func get_cell(world_position: Vector3) -> HexCell:
-	var coords := HexCoordinates.from_position(to_local(world_position))
+# The cell at axial coordinates, or null off the grid
+func get_cell_at(coords: Vector2i) -> HexCell:
 	var offset := HexCoordinates.to_offset(coords)
 	if offset.x < 0 or offset.x >= width or offset.y < 0 or offset.y >= height:
 		return null
 	return cells[offset.x + offset.y * width]
+
+# The cell under a point in world space, or null off the grid
+func get_cell(world_position: Vector3) -> HexCell:
+	return get_cell_at(HexCoordinates.from_position(to_local(world_position)))
+
+# Worked out from coordinates rather than stored on the cell: cells are
+# RefCounted, and two that held each other would never be freed
+func get_neighbor(cell: HexCell, direction: int) -> HexCell:
+	return get_cell_at(cell.coordinates + HexDirection.AXIAL_OFFSETS[direction])
 
 func color_cell(world_position: Vector3, color: Color) -> void:
 	var cell := get_cell(world_position)
 	if cell == null or cell.color == color:
 		return
 	cell.color = color
-	hex_mesh.triangulate(cells)
+	hex_mesh.triangulate(self)

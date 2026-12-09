@@ -93,8 +93,8 @@ plan.
 | # | Section | Plan | Status |
 |---|---|---|---|
 | 1 | Creating a Hexagonal Grid | Port | Done |
-| 2 | Blending Cell Colors | Port. The bridge strips between cells will carry edge rivers | Next |
-| 3 | Elevation and Terraces | Port, with the large-step and cliff rule | |
+| 2 | Blending Cell Colors | Port. The bridge strips between cells will carry edge rivers | Done |
+| 3 | Elevation and Terraces | Port, with the large-step and cliff rule | Next |
 | 4 | Irregularity | Port, with deterministic noise | |
 | 5 | Larger Maps | Port (chunks) | |
 | 6 | Rivers | **Rewrite** for directed edge rivers, using the tutorial's art | |
