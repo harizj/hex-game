@@ -19,7 +19,7 @@ environment = SubResource("Environment_main")
 transform = Transform3D(1, 0, 0, 0, 0.642788, 0.766044, 0, -0.766044, 0.642788, 0, 50, 0)
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 47.6, 100, -37.5)
+transform = Transform3D(1, 0, 0, 0, 0.642788, 0.766044, 0, -0.766044, 0.642788, 47.6, 84.3, 33.2)
 
 [node name="HexGrid" parent="." instance=ExtResource("1_grid")]
 
@@ -41,5 +41,5 @@ layout_mode = 0
 offset_left = 8.0
 offset_top = 8.0
 
-[node name="Colors" type="VBoxContainer" parent="UI/HexMapEditor/Panel"]
+[node name="Tools" type="VBoxContainer" parent="UI/HexMapEditor/Panel"]
 layout_mode = 2

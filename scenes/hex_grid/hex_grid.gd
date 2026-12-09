@@ -17,6 +17,8 @@ const LABEL_FONT_SIZE := 32
 const LABEL_HEIGHT := 0.1
 
 var cells: Array[HexCell] = []
+# Each cell's coordinate label, by the same index
+var _labels: Array[Label3D] = []
 
 @onready var hex_mesh: HexMesh = $HexMesh
 @onready var labels: Node3D = $Labels
@@ -25,6 +27,12 @@ func _ready() -> void:
 	for row in height:
 		for col in width:
 			_create_cell(col, row)
+	refresh()
+
+# Redraws the map after cells have changed
+func refresh() -> void:
+	for i in cells.size():
+		_labels[i].position = cells[i].position + Vector3(0.0, LABEL_HEIGHT, 0.0)
 	hex_mesh.triangulate(self)
 
 # Rows are offset half a hex from each other, odd rows to the right, so the
@@ -49,6 +57,7 @@ func _create_cell(col: int, row: int) -> void:
 	label.outline_size = 0
 	label.modulate = LABEL_COLOR
 	labels.add_child(label)
+	_labels.append(label)
 
 # The cell at axial coordinates, or null off the grid
 func get_cell_at(coords: Vector2i) -> HexCell:
@@ -65,10 +74,3 @@ func get_cell(world_position: Vector3) -> HexCell:
 # RefCounted, and two that held each other would never be freed
 func get_neighbor(cell: HexCell, direction: int) -> HexCell:
 	return get_cell_at(cell.coordinates + HexDirection.AXIAL_OFFSETS[direction])
-
-func color_cell(world_position: Vector3, color: Color) -> void:
-	var cell := get_cell(world_position)
-	if cell == null or cell.color == color:
-		return
-	cell.color = color
-	hex_mesh.triangulate(self)
