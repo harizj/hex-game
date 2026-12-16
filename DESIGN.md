@@ -85,6 +85,21 @@ not covered here, it is raised and recorded in this file before the step continu
 - Whether hills are derived from elevation or stay a separate feature.
 - River placement rules where a river edge sits between tiles of different elevation.
 
+## `test` branch
+
+A one-pass experiment, set apart from the step-by-step process: a map generated
+on play with its settings in a side panel. It covers roughly sections 1–9 in
+simplified form:
+
+- **Map:** chunks; elevation 0–3 from smooth noise, with 0 as water; mild edge
+  irregularity.
+- **Water and rivers:** a single sea plane for water. Directed rivers along
+  edges, drawn as channels in the bridge strips.
+- **Features:** procedural trees and mountains.
+- **Colours:** colours rather than textures.
+- **Camera:** pan, zoom and rotate.
+- **Editor:** an optional editor for elevation, features and rivers.
+
 ## Tutorial sections
 
 Status, and how each section is adapted. Sections not yet reached are only a rough

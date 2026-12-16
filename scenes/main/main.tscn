@@ -1,45 +1,48 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=8 format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/hex_grid/hex_grid.tscn" id="1_grid"]
-[ext_resource type="Script" path="res://scenes/main/hex_map_editor.gd" id="2_editor"]
+[ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/hex_grid/hex_grid.tscn" id="2_grid"]
+[ext_resource type="Script" path="res://scenes/camera/hex_map_camera.gd" id="3_camera"]
+[ext_resource type="Script" path="res://scenes/main/generation_panel.gd" id="4_generation"]
+[ext_resource type="Script" path="res://scenes/main/hex_map_editor.gd" id="5_editor"]
 
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 1
-background_color = Color(0.3, 0.3, 0.35, 1)
+background_color = Color(0.56, 0.70, 0.84, 1)
 ambient_light_source = 2
-ambient_light_color = Color(1, 1, 1, 1)
-ambient_light_energy = 0.4
+ambient_light_color = Color(0.85, 0.9, 1, 1)
+ambient_light_energy = 0.5
 
 [node name="Main" type="Node3D"]
+script = ExtResource("1_main")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_main")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.642788, 0.766044, 0, -0.766044, 0.642788, 0, 50, 0)
+transform = Transform3D(0.866025, -0.383022, 0.321394, 0, 0.642788, 0.766044, -0.5, -0.663414, 0.556670, 0, 50, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 800.0
 
-[node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.642788, 0.766044, 0, -0.766044, 0.642788, 47.6, 84.3, 33.2)
+[node name="HexGrid" parent="." instance=ExtResource("2_grid")]
 
-[node name="HexGrid" parent="." instance=ExtResource("1_grid")]
+[node name="HexMapCamera" type="Node3D" parent="."]
+script = ExtResource("3_camera")
 
 [node name="UI" type="CanvasLayer" parent="."]
 
-[node name="HexMapEditor" type="Control" parent="UI" node_paths=PackedStringArray("hex_grid")]
-layout_mode = 3
-anchors_preset = 15
+[node name="GenerationPanel" type="PanelContainer" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
 anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-script = ExtResource("2_editor")
-hex_grid = NodePath("../../HexGrid")
+offset_left = -8.0
+offset_top = 8.0
+offset_right = -8.0
+grow_horizontal = 0
+script = ExtResource("4_generation")
 
-[node name="Panel" type="PanelContainer" parent="UI/HexMapEditor"]
-layout_mode = 0
+[node name="HexMapEditor" type="PanelContainer" parent="UI" node_paths=PackedStringArray("hex_grid")]
 offset_left = 8.0
 offset_top = 8.0
-
-[node name="Tools" type="VBoxContainer" parent="UI/HexMapEditor/Panel"]
-layout_mode = 2
+script = ExtResource("5_editor")
+hex_grid = NodePath("../../HexGrid")
